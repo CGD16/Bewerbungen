@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Layout ----------
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.1cm,bottom=1.7cm]{geometry}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fontawesome5}
+\usepackage{fontspec}
+
+\setlist[itemize]{leftmargin=*, nosep}
+
+% ---------- Colors ----------
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{text}{HTML}{111111}
+\definecolor{muted}{HTML}{555555}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent
+}
+
+% ---------- Font (XeLaTeX/LuaLaTeX) ----------
+% \setmainfont{TeX Gyre Pagella}
+% \setmainfont{TeX Gyre Pagella}[Ligatures=TeX]
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Ligatures=TeX]
+% \setmainfont{Latin Modern Roman}
+
+% ---------- Helpers ----------
+\newcommand{\cvsection}[1]{%
+  \vspace{4pt}
+  {\Large\bfseries\color{accent} #1}\par
+  \vspace{1pt}
+  \hrule
+  \vspace{4pt}
+}
+
+\newcommand{\cventry}[4]{%
+  \textbf{#1}\hfill {\color{muted}#2}\par
+  {\color{muted}\textit{#3}}\par
+  #4
+  \vspace{6pt}
+}
+
+% ---------- Profile photo (portrait rectangular) ----------
+% Usage: \profilepic{photo.jpg}{width}{height}
+\newcommand{\profilepic}[3]{%
+  \includegraphics[width=#2,height=#3,keepaspectratio]{#1}
+}
+
+\begin{document}
+\color{text}
+
+% ---------- Header (moved up + less whitespace) ----------
+\vspace*{-0.6cm}
+\noindent
+\begin{minipage}[t]{0.78\textwidth}
+  \vspace{0pt}
+  {\Huge\bfseries \color{accent} ChangGeng Drewes}\par
+  \vspace{1pt}
+  {\color{muted}Praktikum im Bereich Data Science \,•\, Python \,•\, PyTorch \,•\, Machine Learning \& Deep Learning \,•\ Computer Vision \& Natural Language Processing}\par
+  \vspace{4pt}
+
+  \faMapMarker*\ \ Hartmannstraße 129, 91058 Erlangen \par
+  \faPhone\ \ +49 1575 0646396 \quad
+  \faEnvelope\ \ \href{mailto:changgeng.drewes@gmail.com}{changgeng.drewes@gmail.com}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.20\textwidth}
+  \vspace{0pt}
+  \raggedleft
+  \profilepic{photo.jpg}{2.9cm}{3.5cm}
+\end{minipage}
+
+\vspace{4pt}
+
+% ---------- PROFESSIONAL EXPERIENCE ----------
+\cvsection{BERUFSERFAHRUNG}
+
+\cventry
+  {Bachelorarbeit - FAU Erlangen-Nürnberg}
+  {06/2025 — 08/2025}
+  {Thema: Evaluation eines Single-Head Vision Transformer (SHViT) zur volumetrischen semantischen Segmentierung in CT-Daten}
+  {
+    \begin{itemize}
+      \item Vergleich mehrerer Vision Transformer Architekturen für 3D Medical Imaging
+      \item Implementierung eines Single-Head Central Self-Attention Blocks in PyTorch zur Reduktion des GPU Memory Usage
+      \item Preprocessing und Augmentation volumetrischer 3D Bilddaten
+      \item Durchführung systematischer Parameterstudien (z.B. Modellvarianten, Volumengrößen, Kernelgrößen)
+    \end{itemize}
+  }
+
+\cventry
+  {Werkstudent Data Science - TeamBank AG}
+  {01/2023 - 08/2023}
+  {Deutschland}
+  {
+    \begin{itemize}
+      \item Analyse und Visualisierung von Kundendaten mit Python (u.a. Pandas, Matplotlib, Plotly)
+      \item Durchführung von Data Cleaning und Datenvorverarbeitung
+      \item Data Labeling sowie Validierung der Dataset-Konsistenz
+      \item Analyse von Inkonsistenzen in gelabelten Datensätzen mit Pandas, NumPy, Matplotlib und Seaborn (Data Exploration)
+      \item Zusammenarbeit über Git-basierte Versionskontrolle
+    \end{itemize}
+  }
+
+% ---------- Projects ----------
+\cvsection{PROJEKTE}
+
+\begin{itemize}
+  \item \textbf{NLP-Projekt: Herkunftsklassifizierung von Märchentexten} \par Web-Scraping und Bereinigung eines Märchendatensatzes; BERT-Modell zur Länderklassifikation trainiert; Preprocessing (Tokenisierung, Stemming, Lemmatisierung) \par
+  \item \textbf{OCR-Projekt: Textextraktion und Schlagwortsuche} \par OCR-Umwandlung; Schlagwortsuche mit PyTorch und vortrainierten Modellen; Ausgabe der 10 relevantesten Textstellen mit Dateipfad pro Suchbegriff
+  \item \textbf{Web Scraping Projekt: Immobilienmarkt-Analyse} Web Scraping von Wohnungs- und Hausinseraten auf Immowelt (bundesweit, Deutschland); Extraktion und Bereinigung von Rohdaten zur Erstellung strukturierter Datasets; Data Cleaning, Feature Engineering und Vorbereitung für weiterführende Data Analysis und Machine Learning Anwendungen
+\end{itemize}
+
+% ---------- Education ----------
+\cvsection{AUSBILDUNG}
+
+\cventry
+  {B.Sc. Data Science - FAU Erlangen-Nürnberg}
+  {10/2021–07/2026}
+  {}
+  {
+    \begin{itemize}
+      \item Schwerpunkte: Machine Learning, numerische und mathematische Optimierung, Datenvisualisierung
+      \item Relevante Module: mathematische Datenanalyse, Introduction to Machine Learning, Knowledge Discovery in Databases, Deep Learning for Beginners
+      \item Anwendungsfach: Digital Humanities - Language and Text
+    \end{itemize}
+  }
+
+% ---------- Skills ----------
+\cvsection{KENNTNISSE}
+
+\textbf{Programmiersprachen \& Libraries}\par
+Python (NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn, PyTorch, TensorFlow, Scrapy), SQL, Java\par
+\vspace{4pt}
+
+\textbf{Tools}\par
+Git \& Versionskontrolle\par
+\vspace{4pt}
+
+\textbf{Data Science \& Machine Learning}\par
+Exploratory Data Analysis \& Data Visualization; Data Cleaning, Feature Engineering \& Data Labeling; Entwicklung, Training und Evaluation von Machine Learning und Deep Learning Modellen (Computer Vision und Natural Language Processing); Anwendung von Knowledge Discovery Methoden\par
+
+% ---------- Additional Information ----------
+\cvsection{WEITERE INFORMATIONEN}
+
+\textbf{Sprachen} \par 
+Deutsch (Muttersprache), Englisch (fließend), Japanisch (Grundkenntnisse)\par
+\vspace{4pt}
+
+\textbf{Interessen}\par
+
+Schwimmen (Rettungsschwimmer Silber) sowie Schwimmtrainer im privaten Umfeld
+Sportbegeistert, insbesondere Basketball und Fußball (Freizeitbereich)
+
+
+\end{document}
